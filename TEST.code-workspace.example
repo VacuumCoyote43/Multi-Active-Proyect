@@ -1,0 +1,39 @@
+{
+    "folders": [
+        { "path": "../helpdesk" },
+        { "path": "../helpdesk_old" },
+        { "path": "../MyClub" },
+        { "path": "../my-gestor-scc" },
+        { "path": "." }
+    ],
+    "settings": {
+        "window.titleBarStyle": "custom",
+        "activeLaravelProject.projects": {
+            "helpdesk": {
+                "name": "HELPDESK",
+                "backgroundColor": "#3498DB",
+                "foregroundColor": "#FFFFFF"
+            },
+            "helpdesk_old": {
+                "name": "HELPDESK OLD",
+                "backgroundColor": "#F4D03F",
+                "foregroundColor": "#000000"
+            },
+            "MyClub": {
+                "name": "MY CLUB",
+                "backgroundColor": "#2ECC71",
+                "foregroundColor": "#000000"
+            },
+            "my-gestor-scc": {
+                "name": "GESTOR SCC",
+                "backgroundColor": "#E74C3C",
+                "foregroundColor": "#FFFFFF"
+            },
+            "multiactiveproject": {
+                "name": "EXTENSIÓN",
+                "backgroundColor": "#9B59B6",
+                "foregroundColor": "#FFFFFF"
+            }
+        }
+    }
+}

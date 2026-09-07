@@ -1,0 +1,101 @@
+{
+    "name": "multiactiveproject",
+    "displayName": "Multi Active Project",
+    "description": "Identifica visualmente el proyecto Laravel/ERP activo coloreando la barra superior e inferior del IDE según la carpeta del workspace.",
+    "version": "1.2.1",
+    "publisher": "sidneycadahia",
+    "license": "MIT",
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "main": "./dist/extension.js",
+    "contributes": {
+        "commands": [
+            {
+                "command": "activeLaravelProject.showCurrentProject",
+                "title": "MultiActiveProject: Mostrar proyecto activo"
+            }
+        ],
+        "configuration": {
+            "title": "Multi Active Project",
+            "properties": {
+                "activeLaravelProject.projects": {
+                    "type": "object",
+                    "default": {},
+                    "markdownDescription": "Mapa de proyectos por carpeta del workspace. La clave es el nombre de la carpeta raíz (ej. `erp-recambios`). El valor define el estilo de la barra superior e inferior del IDE.\n\nEjemplo:\n```json\n\"activeLaravelProject.projects\": {\n  \"erp-recambios\": {\n    \"name\": \"RECAMBIOS\",\n    \"backgroundColor\": \"#F4D03F\",\n    \"foregroundColor\": \"#000000\",\n    \"icon\": \"package\"\n  }\n}\n```\n\nUsa colores CSS (`#hex`, `rgb()`, `hsl()`) para pintar toda la barra superior e inferior. `icon` es opcional (Codicons, ej. `package`, `cloud`).",
+                    "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "description": "Nombre mostrado en la barra de estado"
+                            },
+                            "backgroundColor": {
+                                "type": "string",
+                                "description": "Color de fondo: CSS (#hex, rgb, hsl) o ID de color de tema"
+                            },
+                            "foregroundColor": {
+                                "type": "string",
+                                "description": "Color del texto (ej. #FFFFFF)"
+                            },
+                            "icon": {
+                                "type": "string",
+                                "description": "Icono de Codicons (ej. package, cloud, server)"
+                            }
+                        },
+                        "required": [
+                            "name",
+                            "backgroundColor",
+                            "foregroundColor"
+                        ]
+                    }
+                }
+            }
+        },
+        "colors": [
+            {
+                "id": "multiActiveProject.activeProjectBackground",
+                "description": "Color de fondo del proyecto activo en la barra de estado (se actualiza según la configuración)",
+                "defaults": {
+                    "dark": "#555555",
+                    "light": "#CCCCCC",
+                    "highContrast": "#555555"
+                }
+            }
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run package",
+        "compile": "npm run check-types && node esbuild.js",
+        "compile-tests": "tsc -p . --outDir out",
+        "watch": "npm-run-all -p watch:*",
+        "watch:esbuild": "node esbuild.js --watch",
+        "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+        "watch-tests": "tsc -p . -w --outDir out",
+        "pretest": "npm run compile && npm run compile-tests && npm run lint",
+        "lint": "eslint src",
+        "test": "vscode-test",
+        "open-in-vscode": "npm run compile && code --extensionDevelopmentPath=. .",
+        "install-extension": "npx @vscode/vsce package && cursor --install-extension multiactiveproject-1.2.1.vsix --force",
+        "package": "npm run check-types && npm run lint && node esbuild.js --production",
+        "check-types": "tsc --noEmit -p ./"
+    },
+    "devDependencies": {
+        "@types/mocha": "^10.0.10",
+        "@types/node": "24.x",
+        "@types/vscode": "^1.85.0",
+        "@vscode/test-cli": "^0.0.15",
+        "@vscode/test-electron": "^3.0.0",
+        "esbuild": "^0.28.1",
+        "eslint": "^10.5.0",
+        "npm-run-all": "^4.1.5",
+        "typescript": "^6.0.3",
+        "typescript-eslint": "^8.61.1"
+    }
+}
